@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Connexion — AfroBeautyTwin-AI</title>
+  <link rel="icon" type="image/png" href="favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logos/logo-embleme-or.png" alt="Logo AfroBeautyTwin-AI">
+      <div><div class="brand-name">AfroBeautyTwin-AI</div><div class="brand-tagline">La beauté africaine, autrement.</div></div>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="profil.html">Mon Profil</a>
+      <a href="recommandations.html">Recommandations</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" data-search-toggle aria-label="Rechercher"><i data-lucide="search" width="20"></i></button>
+      <a class="icon-btn" href="connexion.html" aria-label="Mon compte"><i data-lucide="user" width="20"></i></a>
+      <a class="icon-btn" href="panier.html" aria-label="Panier"><i data-lucide="shopping-cart" width="20"></i><span class="cart-badge">0</span></a>
+      <button class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false"><i data-lucide="menu" width="22"></i></button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <form class="container"><input type="search" placeholder="Rechercher un produit, un ingrédient…" aria-label="Rechercher"><button class="btn btn-or" type="submit">Rechercher</button></form>
+  </div>
+  <div class="nav-overlay"></div>
+</header>
+
+<main class="auth-wrap">
+  <div class="auth-card">
+    <div class="auth-visual">
+      <img src="assets/images/hero/hero-femme-headwrap.png" alt="Beauté africaine naturelle">
+      <div class="visual-overlay"><p>« Naturellement belle, intelligemment. »</p></div>
+    </div>
+    <div class="auth-forms">
+      <div class="auth-tabs">
+        <button class="active" data-auth-tab="connexion">Connexion</button>
+        <button data-auth-tab="inscription">Créer un compte</button>
+      </div>
+
+      <!-- Connexion -->
+      <form class="auth-form active" id="form-connexion" novalidate>
+        <h2>Bon retour 👋</h2>
+        <p>Connectez-vous pour retrouver votre profil beauté et vos recommandations.</p>
+        <div class="form-group">
+          <label for="login-email">Adresse email</label>
+          <input type="email" id="login-email" placeholder="vous@exemple.com" required>
+          <span class="error-msg">Veuillez saisir un email valide.</span>
+        </div>
+        <div class="form-group">
+          <label for="login-pass">Mot de passe</label>
+          <input type="password" id="login-pass" placeholder="••••••••" minlength="6" required>
+          <span class="error-msg">6 caractères minimum.</span>
+        </div>
+        <label class="auth-check"><input type="checkbox" checked> Se souvenir de moi</label>
+        <button class="btn btn-vert" type="submit">Se connecter</button>
+        <p class="auth-footnote">Version de démonstration : aucune donnée réelle n'est transmise.</p>
+      </form>
+
+      <!-- Inscription -->
+      <form class="auth-form" id="form-inscription" novalidate>
+        <h2>Rejoignez-nous ✨</h2>
+        <p>Créez votre compte pour lancer votre diagnostic beauté personnalisé.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="insc-prenom">Prénom</label>
+            <input type="text" id="insc-prenom" placeholder="Awa" required>
+            <span class="error-msg">Prénom requis.</span>
+          </div>
+          <div class="form-group">
+            <label for="insc-nom">Nom</label>
+            <input type="text" id="insc-nom" placeholder="Ndiaye" required>
+            <span class="error-msg">Nom requis.</span>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="insc-email">Adresse email</label>
+          <input type="email" id="insc-email" placeholder="vous@exemple.com" required>
+          <span class="error-msg">Veuillez saisir un email valide.</span>
+        </div>
+        <div class="form-group">
+          <label for="insc-pass">Mot de passe</label>
+          <input type="password" id="insc-pass" placeholder="6 caractères minimum" minlength="6" required>
+          <span class="error-msg">6 caractères minimum.</span>
+        </div>
+        <label class="auth-check"><input type="checkbox" id="insc-cgu">
+          <span>J'accepte les conditions d'utilisation et la politique de confidentialité. Les photographies facultatives ne sont utilisées qu'avec mon consentement explicite.</span>
+        </label>
+        <button class="btn btn-or" type="submit">Créer mon compte</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script>
+  // Onglets connexion / inscription
+  document.querySelectorAll('[data-auth-tab]').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('[data-auth-tab]').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.auth-form').forEach(f => f.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById('form-' + btn.dataset.authTab).classList.add('active');
+  }));
+
+  // Validation des champs
+  function valider(form) {
+    let ok = true;
+    form.querySelectorAll('.form-group').forEach(g => {
+      const input = g.querySelector('input');
+      const valid = input.type === 'checkbox' || (input.checkValidity() && (!input.type.includes('email') || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(input.value)));
+      g.classList.toggle('invalid', !valid);
+      if (!valid) ok = false;
+    });
+    return ok;
+  }
+
+  document.getElementById('form-connexion').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!valider(e.target)) return;
+    toast('Connexion simulée réussie. Bienvenue !', 'success');
+    setTimeout(() => location.href = 'profil.html', 900);
+  });
+
+  document.getElementById('form-inscription').addEventListener('submit', e => {
+    e.preventDefault();
+    if (!valider(e.target)) return;
+    if (!document.getElementById('insc-cgu').checked) { toast('Veuillez accepter les conditions d\'utilisation.', 'error'); return; }
+    toast('Compte créé (démonstration). Lancez votre diagnostic beauté !', 'success');
+    setTimeout(() => location.href = 'profil.html', 1100);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact — AfroBeautyTwin-AI</title>
+  <link rel="icon" type="image/png" href="favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logos/logo-embleme-or.png" alt="Logo AfroBeautyTwin-AI">
+      <div><div class="brand-name">AfroBeautyTwin-AI</div><div class="brand-tagline">La beauté africaine, autrement.</div></div>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="profil.html">Mon Profil</a>
+      <a href="recommandations.html">Recommandations</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" data-search-toggle aria-label="Rechercher"><i data-lucide="search" width="20"></i></button>
+      <a class="icon-btn" href="connexion.html" aria-label="Mon compte"><i data-lucide="user" width="20"></i></a>
+      <a class="icon-btn" href="panier.html" aria-label="Panier"><i data-lucide="shopping-cart" width="20"></i><span class="cart-badge">0</span></a>
+      <button class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false"><i data-lucide="menu" width="22"></i></button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <form class="container"><input type="search" placeholder="Rechercher un produit, un ingrédient…" aria-label="Rechercher"><button class="btn btn-or" type="submit">Rechercher</button></form>
+  </div>
+  <div class="nav-overlay"></div>
+</header>
+
+<main class="section">
+  <div class="container" style="max-width:1000px">
+    <div class="section-head">
+      <div class="ornament"><span></span></div>
+      <h2>Contactez-nous</h2>
+      <p>Une question sur un produit, votre profil ou votre commande ? Nous répondons sous 24 h ouvrées.</p>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1.3fr;gap:30px;align-items:start" class="contact-grid">
+      <div style="display:flex;flex-direction:column;gap:16px">
+        <div class="info-block" style="margin:0"><h3><i data-lucide="map-pin" width="18"></i> Salon & siège</h3><p style="font-size:14.5px;color:var(--gris-texte)">12 avenue des Baobabs<br>Dakar, Sénégal</p></div>
+        <div class="info-block" style="margin:0"><h3><i data-lucide="mail" width="18"></i> Email</h3><p style="font-size:14.5px;color:var(--gris-texte)">bonjour@afrobeautytwin.ai</p></div>
+        <div class="info-block" style="margin:0"><h3><i data-lucide="phone" width="18"></i> Téléphone</h3><p style="font-size:14.5px;color:var(--gris-texte)">+221 33 123 45 67<br>Lun–Sam, 9h–19h</p></div>
+        <div class="info-block" style="margin:0"><h3><i data-lucide="message-circle" width="18"></i> WhatsApp</h3><p style="font-size:14.5px;color:var(--gris-texte)">Conseils beauté express, 7j/7</p></div>
+      </div>
+
+      <form id="form-contact" style="background:var(--blanc);border-radius:var(--rayon-lg);box-shadow:var(--ombre);padding:30px" novalidate>
+        <div class="form-row">
+          <div class="form-group"><label for="ct-nom">Nom complet</label><input id="ct-nom" type="text" placeholder="Votre nom" required><span class="error-msg">Nom requis.</span></div>
+          <div class="form-group"><label for="ct-email">Email</label><input id="ct-email" type="email" placeholder="vous@exemple.com" required><span class="error-msg">Email invalide.</span></div>
+        </div>
+        <div class="form-group">
+          <label for="ct-sujet">Sujet</label>
+          <select id="ct-sujet">
+            <option>Question produit</option><option>Mon profil beauté</option><option>Suivi de commande</option><option>Partenariat / fournisseurs</option><option>Autre</option>
+          </select>
+        </div>
+        <div class="form-group"><label for="ct-msg">Message</label><textarea id="ct-msg" rows="5" placeholder="Comment pouvons-nous vous aider ?" required></textarea><span class="error-msg">Message requis (10 caractères minimum).</span></div>
+        <button class="btn btn-vert" type="submit" style="width:100%;justify-content:center">Envoyer le message</button>
+      </form>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom" style="border:none">
+    <span>© 2026 AfroBeautyTwin-AI. Tous droits réservés.</span>
+    <span><a href="#">Conditions d'utilisation</a> &nbsp;|&nbsp; <a href="#">Politique de confidentialité</a></span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script>
+  document.getElementById('form-contact').addEventListener('submit', e => {
+    e.preventDefault();
+    let ok = true;
+    e.target.querySelectorAll('.form-group').forEach(g => {
+      const input = g.querySelector('input, textarea, select');
+      if (!input) return;
+      const valid = !input.required || (input.value.trim().length >= (input.tagName === 'TEXTAREA' ? 10 : 1) &&
+        (!input.type || input.type !== 'email' || /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(input.value)));
+      g.classList.toggle('invalid', !valid);
+      if (!valid) ok = false;
+    });
+    if (!ok) return;
+    toast('Message envoyé ! Nous vous répondons sous 24 h ouvrées.', 'success');
+    e.target.reset();
+  });
+</script>
+</body>
+</html>

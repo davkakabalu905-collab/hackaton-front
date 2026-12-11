@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mon Profil beauté — AfroBeautyTwin-AI</title>
+  <link rel="icon" type="image/png" href="favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/auth.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <style>
+    .wizard-wrap { max-width: 760px; margin: 40px auto 80px; background: var(--blanc); border-radius: var(--rayon-lg); box-shadow: var(--ombre); padding: 40px; }
+    .wizard-progress { margin-bottom: 26px; }
+    .wizard-progress span { font-size: 13px; color: var(--gris-texte); }
+    .wizard-track { height: 8px; background: var(--sable); border-radius: 999px; margin-top: 8px; overflow: hidden; }
+    .wizard-track span { display: block; height: 100%; background: linear-gradient(90deg, var(--vert-2), var(--or)); border-radius: 999px; transition: width .4s ease; }
+    .wizard-sous { color: var(--gris-texte); font-size: 14px; margin-bottom: 22px; }
+    .wizard-options { display: flex; flex-wrap: wrap; gap: 12px; }
+    .option-chip { cursor: pointer; }
+    .option-chip input { position: absolute; opacity: 0; }
+    .option-chip span {
+      display: inline-block; padding: 12px 22px; border-radius: 999px; border: 1.5px solid var(--sable);
+      font-size: 14.5px; transition: var(--transition); background: var(--ivoire);
+    }
+    .option-chip input:checked + span { background: var(--vert); color: var(--blanc); border-color: var(--vert); }
+    .option-chip:hover span { border-color: var(--or); }
+    .wizard-nav { display: flex; justify-content: space-between; margin-top: 30px; }
+    .profil-hero { display: flex; gap: 20px; align-items: center; margin-bottom: 26px; }
+    .profil-avatar { width: 92px; height: 92px; border-radius: 50%; object-fit: cover; border: 3px solid var(--or); }
+    .profil-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 24px 0; }
+    .profil-item { background: var(--ivoire); border-radius: var(--rayon); padding: 16px 18px; }
+    .profil-item h4 { font-family: var(--font-textes); font-size: 12.5px; text-transform: uppercase; letter-spacing: .5px; color: var(--vert-2); margin-bottom: 5px; }
+    .profil-item p { font-size: 14.5px; }
+    .profil-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+  </style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logos/logo-embleme-or.png" alt="Logo AfroBeautyTwin-AI">
+      <div><div class="brand-name">AfroBeautyTwin-AI</div><div class="brand-tagline">La beauté africaine, autrement.</div></div>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="profil.html">Mon Profil</a>
+      <a href="recommandations.html">Recommandations</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" data-search-toggle aria-label="Rechercher"><i data-lucide="search" width="20"></i></button>
+      <a class="icon-btn" href="connexion.html" aria-label="Mon compte"><i data-lucide="user" width="20"></i></a>
+      <a class="icon-btn" href="panier.html" aria-label="Panier"><i data-lucide="shopping-cart" width="20"></i><span class="cart-badge">0</span></a>
+      <button class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false"><i data-lucide="menu" width="22"></i></button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <form class="container"><input type="search" placeholder="Rechercher un produit, un ingrédient…" aria-label="Rechercher"><button class="btn btn-or" type="submit">Rechercher</button></form>
+  </div>
+  <div class="nav-overlay"></div>
+</header>
+
+<main class="container">
+  <div id="beauty-wizard" class="wizard-wrap">
+    <div id="wizard-content"><!-- rendu JS --></div>
+    <div class="wizard-nav">
+      <button class="btn btn-contour-vert" id="wizard-back">← Retour</button>
+      <button class="btn btn-vert" id="wizard-next">Continuer</button>
+    </div>
+  </div>
+  <div id="profil-resume" style="display:none" class="wizard-wrap"><!-- rendu JS --></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-bottom" style="border:none">
+    <span>© 2026 AfroBeautyTwin-AI. Tous droits réservés.</span>
+    <span><a href="#">Conditions d'utilisation</a> &nbsp;|&nbsp; <a href="#">Politique de confidentialité</a></span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/profile.js"></script>
+</body>
+</html>

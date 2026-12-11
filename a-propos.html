@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>À propos — AfroBeautyTwin-AI</title>
+  <link rel="icon" type="image/png" href="favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logos/logo-embleme-or.png" alt="Logo AfroBeautyTwin-AI">
+      <div><div class="brand-name">AfroBeautyTwin-AI</div><div class="brand-tagline">La beauté africaine, autrement.</div></div>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="profil.html">Mon Profil</a>
+      <a href="recommandations.html">Recommandations</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" data-search-toggle aria-label="Rechercher"><i data-lucide="search" width="20"></i></button>
+      <a class="icon-btn" href="connexion.html" aria-label="Mon compte"><i data-lucide="user" width="20"></i></a>
+      <a class="icon-btn" href="panier.html" aria-label="Panier"><i data-lucide="shopping-cart" width="20"></i><span class="cart-badge">0</span></a>
+      <button class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false"><i data-lucide="menu" width="22"></i></button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <form class="container"><input type="search" placeholder="Rechercher un produit, un ingrédient…" aria-label="Rechercher"><button class="btn btn-or" type="submit">Rechercher</button></form>
+  </div>
+  <div class="nav-overlay"></div>
+</header>
+
+<main>
+  <section class="section">
+    <div class="container" style="max-width:880px">
+      <div class="section-head">
+        <div class="ornament"><span></span></div>
+        <h2>Notre histoire</h2>
+        <p>AfroBeautyTwin-AI est née d'un salon de coiffure, au plus près de sa clientèle.</p>
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:18px;font-size:15.5px;color:var(--gris-texte)">
+        <p>Chaque jour, nos client(e)s nous confiaient la même difficulté : <strong style="color:var(--charbon)">trouver les produits qui conviennent vraiment à leurs cheveux et à leur peau</strong>. Les conseils généraux ne tiennent pas compte des caractéristiques individuelles, et le catalogue n'était relié ni aux besoins réels, ni aux stocks disponibles.</p>
+        <p>Nous avons donc imaginé une boutique en ligne intelligente fondée sur <strong style="color:var(--charbon)">trois jumeaux numériques</strong> : le jumeau du client (un profil beauté évolutif), le jumeau du produit (ingrédients, usage, preuves, disponibilité) et le jumeau commercial (stocks, commandes, fournisseurs). Chaque client reçoit des recommandations <strong style="color:var(--charbon)">personnalisées et expliquées</strong> ; ses retours mettent à jour son profil et nos stocks.</p>
+        <p>En choisissant AfroBeautyTwin-AI, vous soutenez aussi les <strong style="color:var(--charbon)">fabricants et distributeurs africains</strong> : karité du Burkina Faso, baobab du Sénégal, savon noir du Ghana, moringa du Bénin…</p>
+      </div>
+
+      <div class="disclaimer" style="margin-top:26px">
+        <i data-lucide="info" width="20"></i>
+        <span><strong>Notre engagement éthique :</strong> la plateforme aide à choisir des produits cosmétiques. Elle ne pose aucun diagnostic médical et ne propose aucun traitement. Les informations inconnues sont signalées comme telles et ne sont jamais interprétées comme des preuves d'innocuité.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:0">
+    <div class="container">
+      <div class="categories-grid" style="grid-template-columns:repeat(3,1fr)">
+        <div class="twin-card">
+          <div class="twin-img"><img src="assets/images/twins/jumeau-client.png" alt="Jumeau client"><span class="badge-ico"><i data-lucide="user" width="17"></i></span></div>
+          <h3>Le jumeau client</h3><p>Profil capillaire et cutané évolutif, préférences, historique des soins et photos facultatives avec consentement.</p>
+        </div>
+        <div class="twin-card">
+          <div class="twin-img"><img src="assets/images/twins/jumeau-produit.png" alt="Jumeau produit"><span class="badge-ico"><i data-lucide="flask-conical" width="17"></i></span></div>
+          <h3>Le jumeau produit</h3><p>Ingrédients, formulation, usage prévu, preuves scientifiques, prix, disponibilité et avertissements.</p>
+        </div>
+        <div class="twin-card">
+          <div class="twin-img"><img src="assets/images/twins/jumeau-commercial.png" alt="Jumeau commercial"><span class="badge-ico"><i data-lucide="truck" width="17"></i></span></div>
+          <h3>Le jumeau commercial</h3><p>Stocks, commandes, fournisseurs et logistique, actualisés à partir des événements de la place de marché.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <a href="index.html" class="brand" style="margin-bottom:14px">
+        <img src="assets/logos/logo-embleme-or.png" alt="Logo AfroBeautyTwin-AI">
+        <div><div class="brand-name">AfroBeautyTwin-AI</div><div class="brand-tagline">La beauté africaine, autrement.</div></div>
+      </a>
+      <p style="font-size:13.5px;max-width:260px">La plateforme aide à choisir des produits cosmétiques. Elle ne pose aucun diagnostic médical et ne propose aucun traitement.</p>
+    </div>
+    <div>
+      <h4>Liens utiles</h4>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="profil.html">Mon Profil</a>
+        <a href="recommandations.html">Recommandations</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4>Suivez-nous</h4>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook"><i data-lucide="facebook" width="18"></i></a>
+        <a href="#" aria-label="Instagram"><i data-lucide="instagram" width="18"></i></a>
+        <a href="#" aria-label="YouTube"><i data-lucide="youtube" width="18"></i></a>
+        <a href="#" aria-label="TikTok"><i data-lucide="music-2" width="18"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Newsletter</h4>
+      <form class="newsletter-form"><input type="email" placeholder="Votre email" aria-label="Votre email"><button type="submit" aria-label="S'inscrire"><i data-lucide="send" width="17"></i></button></form>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 AfroBeautyTwin-AI. Tous droits réservés.</span>
+    <span><a href="#">Conditions d'utilisation</a> &nbsp;|&nbsp; <a href="#">Politique de confidentialité</a> &nbsp;|&nbsp; <a href="#">FAQ</a></span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+</body>
+</html>

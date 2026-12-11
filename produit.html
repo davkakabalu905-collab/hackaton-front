@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Détail produit — AfroBeautyTwin-AI</title>
+  <link rel="icon" type="image/png" href="favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/boutique.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logos/logo-embleme-or.png" alt="Logo AfroBeautyTwin-AI">
+      <div><div class="brand-name">AfroBeautyTwin-AI</div><div class="brand-tagline">La beauté africaine, autrement.</div></div>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="profil.html">Mon Profil</a>
+      <a href="recommandations.html">Recommandations</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" data-search-toggle aria-label="Rechercher"><i data-lucide="search" width="20"></i></button>
+      <a class="icon-btn" href="connexion.html" aria-label="Mon compte"><i data-lucide="user" width="20"></i></a>
+      <a class="icon-btn" href="panier.html" aria-label="Panier"><i data-lucide="shopping-cart" width="20"></i><span class="cart-badge">0</span></a>
+      <button class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false"><i data-lucide="menu" width="22"></i></button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <form class="container"><input type="search" placeholder="Rechercher un produit, un ingrédient…" aria-label="Rechercher"><button class="btn btn-or" type="submit">Rechercher</button></form>
+  </div>
+  <div class="nav-overlay"></div>
+</header>
+
+<main class="container">
+  <nav class="breadcrumb"><a href="index.html">Accueil</a> <span>›</span> <a href="boutique.html">Boutique</a> <span>›</span> <span id="bc-nom">Produit</span></nav>
+
+  <div class="produit-layout" id="produit-layout"><!-- rendu JS --></div>
+
+  <!-- Onglets description / précautions / avis -->
+  <div class="tabs" role="tablist">
+    <button class="tab-btn active" data-tab="tab-desc">Description & usage</button>
+    <button class="tab-btn" data-tab="tab-preca">Précautions</button>
+    <button class="tab-btn" data-tab="tab-avis">Avis clients</button>
+  </div>
+  <div id="tab-desc" class="tab-panel active" style="padding-bottom:20px"></div>
+  <div id="tab-preca" class="tab-panel" style="padding-bottom:20px"></div>
+  <div id="tab-avis" class="tab-panel" style="padding-bottom:20px"></div>
+
+  <!-- Produits similaires -->
+  <section style="padding:20px 0 70px">
+    <h2 style="margin-bottom:20px">Produits similaires</h2>
+    <div class="products-grid" id="similaires"></div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <a href="index.html" class="brand" style="margin-bottom:14px">
+        <img src="assets/logos/logo-embleme-or.png" alt="Logo AfroBeautyTwin-AI">
+        <div><div class="brand-name">AfroBeautyTwin-AI</div><div class="brand-tagline">La beauté africaine, autrement.</div></div>
+      </a>
+      <p style="font-size:13.5px;max-width:260px">La plateforme aide à choisir des produits cosmétiques. Elle ne pose aucun diagnostic médical et ne propose aucun traitement.</p>
+    </div>
+    <div>
+      <h4>Liens utiles</h4>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="profil.html">Mon Profil</a>
+        <a href="recommandations.html">Recommandations</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4>Suivez-nous</h4>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook"><i data-lucide="facebook" width="18"></i></a>
+        <a href="#" aria-label="Instagram"><i data-lucide="instagram" width="18"></i></a>
+        <a href="#" aria-label="YouTube"><i data-lucide="youtube" width="18"></i></a>
+        <a href="#" aria-label="TikTok"><i data-lucide="music-2" width="18"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Newsletter</h4>
+      <form class="newsletter-form"><input type="email" placeholder="Votre email" aria-label="Votre email"><button type="submit" aria-label="S'inscrire"><i data-lucide="send" width="17"></i></button></form>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 AfroBeautyTwin-AI. Tous droits réservés.</span>
+    <span><a href="#">Conditions d'utilisation</a> &nbsp;|&nbsp; <a href="#">Politique de confidentialité</a> &nbsp;|&nbsp; <a href="#">FAQ</a></span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/products.js"></script>
+<script>
+  const id = new URLSearchParams(location.search).get('id') || 'p1';
+  const p = DATA.products.find(x => x.id === id) || DATA.products[0];
+  document.title = p.nom + ' — AfroBeautyTwin-AI';
+  document.getElementById('bc-nom').textContent = p.nom;
+
+  const catNom = (DATA.categories.find(c => c.id === p.categorie) || {}).nom || '';
+  document.getElementById('produit-layout').innerHTML = `
+    <div class="produit-gallery">
+      <div class="main-img"><img src="${p.image}" alt="${p.nom}" id="main-img"></div>
+      <div class="produit-thumbs">
+        <img src="${p.image}" alt="Vue 1" class="active">
+        <img src="${p.image}" alt="Vue 2" style="object-position:center 70%">
+        <img src="${p.image}" alt="Vue 3" style="object-position:center 30%">
+        <img src="${p.image}" alt="Vue 4" style="transform:scale(1.4)">
+      </div>
+    </div>
+    <div class="produit-info">
+      <span class="tag tag-or">${catNom}</span>
+      <h1>${p.nom}</h1>
+      <div class="produit-meta-row">
+        <span class="stars-lg">${starsHtml(p.note)}</span>
+        <span style="color:var(--gris-texte);font-size:14px">${p.note.toFixed(1)} · ${p.nbAvis} avis</span>
+        ${stockLabel(p)}
+      </div>
+      <div class="produit-price">${formatEuro(p.prix)}</div>
+      <p style="color:var(--gris-texte)">${p.description}</p>
+      <div class="produit-ctas">
+        <div class="qty-selector">
+          <button id="qty-minus" aria-label="Diminuer">−</button>
+          <input type="number" id="qty-input" value="1" min="1" aria-label="Quantité">
+          <button id="qty-plus" aria-label="Augmenter">+</button>
+        </div>
+        <button class="btn btn-vert" id="add-to-cart" ${p.stock <= 0 ? 'disabled' : ''}>
+          <i data-lucide="shopping-cart" width="18"></i> Ajouter au panier
+        </button>
+        <button class="wishlist-btn" style="position:static;width:46px;height:46px" aria-label="Favoris"><i data-lucide="heart" width="19"></i></button>
+      </div>
+      <div class="info-block">
+        <h3><i data-lucide="flask-conical" width="18"></i> Ingrédients clés</h3>
+        <ul>${p.ingredients.map(i => `<li><span class="ico"><i data-lucide="leaf" width="15"></i></span> ${i}</li>`).join('')}</ul>
+      </div>
+      <div class="info-block">
+        <h3><i data-lucide="microscope" width="18"></i> Preuves scientifiques disponibles</h3>
+        <div class="evidence-meter" style="margin-bottom:8px">
+          <span>Niveau de preuve</span>
+          <div class="meter-track"><div class="meter-fill" style="width:${p.preuves.score}%"></div></div>
+          <strong>${p.preuves.score} / 100</strong>
+        </div>
+        <p style="font-size:13.5px;color:var(--gris-texte)">${p.preuves.niveau} — ${p.preuves.detail}</p>
+      </div>
+      <div class="info-block">
+        <h3><i data-lucide="map-pin" width="18"></i> Origine & disponibilité</h3>
+        <ul>
+          <li><span class="ico"><i data-lucide="globe" width="15"></i></span> Origine : ${p.origine}</li>
+          <li><span class="ico"><i data-lucide="package" width="15"></i></span> Contenance : ${p.contenance}</li>
+          <li><span class="ico"><i data-lucide="warehouse" width="15"></i></span> ${p.stock > 0 ? `${p.stock} unités en stock — expédition sous 48 h` : 'Actuellement en rupture de stock'}</li>
+        </ul>
+      </div>
+    </div>`;
+
+  // Onglets
+  document.getElementById('tab-desc').innerHTML = `
+    <h3 style="margin-bottom:10px">À propos du produit</h3>
+    <p style="color:var(--gris-texte);max-width:820px">${p.descriptionLongue}</p>
+    <h3 style="margin:18px 0 10px">Utilisation prévue</h3>
+    <p style="color:var(--gris-texte);max-width:820px">${p.usage}</p>`;
+  document.getElementById('tab-preca').innerHTML = `
+    <div class="disclaimer"><i data-lucide="alert-triangle" width="18"></i>
+      <span>AfroBeautyTwin-AI aide à choisir des produits cosmétiques : la plateforme ne pose aucun diagnostic et ne propose aucun traitement. En cas de doute, demandez conseil à un professionnel de santé.</span></div>
+    <ul style="margin-top:14px">${p.avertissements.map(a => `<li style="display:flex;gap:8px;color:var(--gris-texte);margin-bottom:8px;font-size:14.5px"><span class="ico" style="color:#B23A2E"><i data-lucide="alert-circle" width="16"></i></span> ${a}</li>`).join('')}</ul>`;
+  const avisDemo = [
+    { nom: 'Awa N.', texte: 'Texture parfaite, ma peau reste hydratée toute la journée. Je recommande !', note: 5 },
+    { nom: 'Fatou D.', texte: 'Très bon produit, livraison rapide. J\'aurais aimé un format plus grand.', note: 4 },
+    { nom: 'Lina K.', texte: 'Conforme à la description, odeur agréable et naturelle.', note: 5 }
+  ];
+  document.getElementById('tab-avis').innerHTML = avisDemo.map(a => `
+    <div style="border-bottom:1px solid var(--sable);padding:14px 0">
+      <div style="display:flex;align-items:center;gap:10px;margin-bottom:6px">
+        <strong>${a.nom}</strong><span class="stars-lg" style="font-size:14px">${starsHtml(a.note)}</span>
+      </div>
+      <p style="color:var(--gris-texte);font-size:14.5px">${a.texte}</p>
+    </div>`).join('');
+
+  document.querySelectorAll('.tab-btn').forEach(btn => btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-panel').forEach(t => t.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  }));
+
+  // Galerie
+  document.querySelectorAll('.produit-thumbs img').forEach(t => t.addEventListener('click', () => {
+    document.querySelectorAll('.produit-thumbs img').forEach(x => x.classList.remove('active'));
+    t.classList.add('active');
+    const main = document.getElementById('main-img');
+    main.style.objectPosition = t.style.objectPosition || 'center';
+    main.style.transform = t.style.transform || 'none';
+  }));
+
+  // Panier
+  let qte = 1;
+  document.getElementById('qty-minus').onclick = () => { qte = Math.max(1, qte - 1); document.getElementById('qty-input').value = qte; };
+  document.getElementById('qty-plus').onclick = () => { qte++; document.getElementById('qty-input').value = qte; };
+  document.getElementById('add-to-cart').onclick = () => { Cart.add(p.id, qte); toast(`« ${p.nom} » ×${qte} ajouté au panier.`, 'success'); };
+  document.querySelector('.produit-info .wishlist-btn').onclick = e => {
+    const wl = Store.get('wishlist', []);
+    if (wl.includes(p.id)) { wl.splice(wl.indexOf(p.id), 1); e.currentTarget.classList.remove('active'); }
+    else { wl.push(p.id); e.currentTarget.classList.add('active'); toast('Ajouté à vos favoris.', 'success'); }
+    Store.set('wishlist', wl);
+  };
+
+  // Produits similaires (même catégorie, puis populaires)
+  ProductsUI.renderGrid(document.getElementById('similaires'), { noPagination: true });
+  const cards = [...document.querySelectorAll('#similaires .product-card')];
+  const memes = cards.filter(c => { const q = DATA.products.find(x => x.id === c.dataset.id); return q && q.categorie === p.categorie && q.id !== p.id; });
+  const autres = cards.filter(c => !memes.includes(c));
+  [...memes, ...autres].forEach(c => document.getElementById('similaires').appendChild(c));
+  cards.forEach(c => { if (c.dataset.id === p.id) c.remove(); });
+  document.querySelectorAll('#similaires .product-card:nth-child(n+5)').forEach(c => c.remove());
+</script>
+</body>
+</html>

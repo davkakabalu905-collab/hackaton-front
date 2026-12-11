@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — Administration AfroBeautyTwin-AI</title>
+  <link rel="icon" type="image/png" href="../favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="../css/components.css">
+  <link rel="stylesheet" href="../css/dashboard.css">
+  <link rel="stylesheet" href="../css/responsive.css">
+</head>
+<body class="admin-body">
+
+<aside class="admin-sidebar">
+  <div class="side-brand">
+    <img src="../assets/logos/logo-embleme-or.png" alt="Logo">
+    <div><strong>AfroBeautyTwin-AI</strong><span>Espace administrateur</span></div>
+  </div>
+  <nav class="admin-nav">
+    <span class="side-sep">Pilotage</span>
+    <a href="dashboard.html" class="active"><i data-lucide="layout-dashboard" width="18"></i> Tableau de bord</a>
+    <span class="side-sep">Jumeau commercial</span>
+    <a href="produits.html"><i data-lucide="package" width="18"></i> Produits</a>
+    <a href="stocks.html"><i data-lucide="warehouse" width="18"></i> Stocks</a>
+    <a href="commandes.html"><i data-lucide="receipt" width="18"></i> Commandes</a>
+    <a href="clients.html"><i data-lucide="users" width="18"></i> Clients</a>
+    <a href="fournisseurs.html"><i data-lucide="handshake" width="18"></i> Fournisseurs</a>
+    <span class="side-sep">Boutique</span>
+    <a href="../index.html"><i data-lucide="store" width="18"></i> Voir le site</a>
+  </nav>
+</aside>
+
+<main class="admin-main">
+  <div class="admin-topbar">
+    <div><h1>Tableau de bord</h1><span style="color:var(--gris-texte);font-size:13.5px">Vue d'ensemble des trois jumeaux — données de démonstration</span></div>
+    <div class="admin-user"><img src="../assets/images/customers/cliente-2.png" alt="Admin"> <span>Admin · Salage Beauty</span></div>
+  </div>
+
+  <div class="stat-cards">
+    <div class="stat-card"><div class="stat-ico"><i data-lucide="banknote" width="22"></i></div><div><div class="stat-value" id="stat-ca">—</div><div class="stat-label">Chiffre d'affaires (dém.)</div><span class="stat-trend up">▲ +12 % ce mois</span></div></div>
+    <div class="stat-card"><div class="stat-ico"><i data-lucide="receipt" width="22"></i></div><div><div class="stat-value" id="stat-commandes">—</div><div class="stat-label">Commandes</div><span class="stat-trend up">▲ +3 cette semaine</span></div></div>
+    <div class="stat-card accent"><div class="stat-ico"><i data-lucide="bell-ring" width="22"></i></div><div><div class="stat-value" id="stat-alertes">—</div><div class="stat-label">Alertes stock</div><span class="stat-trend down">▼ à traiter</span></div></div>
+    <div class="stat-card"><div class="stat-ico"><i data-lucide="users" width="22"></i></div><div><div class="stat-value" id="stat-clients">—</div><div class="stat-label">Clients (jumeau client)</div><span class="stat-trend up">▲ +2 profils</span></div></div>
+  </div>
+
+  <div class="admin-grid-2">
+    <div class="admin-panel">
+      <h2>Ventes des 6 derniers mois <a class="link" href="commandes.html">Toutes les commandes →</a></h2>
+      <div class="chart-bars" id="chart-ventes"></div>
+    </div>
+    <div class="admin-panel">
+      <h2>Alertes de stock <a class="link" href="stocks.html">Gérer les stocks →</a></h2>
+      <div id="dashboard-alertes"></div>
+    </div>
+  </div>
+
+  <div class="admin-panel" style="margin-top:20px">
+    <h2>Commandes récentes <a class="link" href="commandes.html">Tout voir →</a></h2>
+    <div class="table-scroll">
+      <table class="admin-table">
+        <thead><tr><th>Commande</th><th>Client</th><th>Date</th><th>Total</th><th>Statut</th></tr></thead>
+        <tbody id="dashboard-commandes"></tbody>
+      </table>
+    </div>
+  </div>
+</main>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="../js/data.js"></script>
+<script src="../js/main.js"></script>
+<script src="../js/navigation.js"></script>
+<script src="../js/cart.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

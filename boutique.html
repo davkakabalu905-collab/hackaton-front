@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boutique — AfroBeautyTwin-AI</title>
+  <link rel="icon" type="image/png" href="favicon-64.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/boutique.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a href="index.html" class="brand">
+      <img src="assets/logos/logo-embleme-or.png" alt="Logo AfroBeautyTwin-AI">
+      <div><div class="brand-name">AfroBeautyTwin-AI</div><div class="brand-tagline">La beauté africaine, autrement.</div></div>
+    </a>
+    <nav class="main-nav" aria-label="Navigation principale">
+      <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="profil.html">Mon Profil</a>
+      <a href="recommandations.html">Recommandations</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
+    </nav>
+    <div class="header-actions">
+      <button class="icon-btn" data-search-toggle aria-label="Rechercher"><i data-lucide="search" width="20"></i></button>
+      <a class="icon-btn" href="connexion.html" aria-label="Mon compte"><i data-lucide="user" width="20"></i></a>
+      <a class="icon-btn" href="panier.html" aria-label="Panier"><i data-lucide="shopping-cart" width="20"></i><span class="cart-badge">0</span></a>
+      <button class="icon-btn nav-toggle" aria-label="Menu" aria-expanded="false"><i data-lucide="menu" width="22"></i></button>
+    </div>
+  </div>
+  <div class="search-bar">
+    <form class="container"><input type="search" placeholder="Rechercher un produit, un ingrédient…" aria-label="Rechercher"><button class="btn btn-or" type="submit">Rechercher</button></form>
+  </div>
+  <div class="nav-overlay"></div>
+</header>
+
+<main class="container">
+  <nav class="breadcrumb"><a href="index.html">Accueil</a> <span>›</span> <span>Boutique</span></nav>
+
+  <div class="boutique-layout">
+    <!-- ======== Filtres ======== -->
+    <aside class="filters-panel">
+      <h3>Filtres</h3>
+      <div class="filters-block">
+        <h4>Catégories</h4>
+        <label class="filter-option"><input type="checkbox" value="capillaires" data-filter-cat> Soins Capillaires</label>
+        <label class="filter-option"><input type="checkbox" value="cutanes" data-filter-cat> Soins Cutanés</label>
+        <label class="filter-option"><input type="checkbox" value="cosmetiques" data-filter-cat> Cosmétiques Naturels</label>
+        <label class="filter-option"><input type="checkbox" value="huiles" data-filter-cat> Huiles & Beurres</label>
+        <label class="filter-option"><input type="checkbox" value="accessoires" data-filter-cat> Accessoires Beauté</label>
+      </div>
+      <div class="filters-block">
+        <h4>Prix (€)</h4>
+        <div class="price-inputs">
+          <input type="number" min="0" placeholder="Min" data-filter-pmin aria-label="Prix minimum">
+          <span>—</span>
+          <input type="number" min="0" placeholder="Max" data-filter-pmax aria-label="Prix maximum">
+        </div>
+      </div>
+      <div class="filters-block">
+        <h4>Recherche</h4>
+        <div class="price-inputs">
+          <input type="search" placeholder="Nom, ingrédient…" data-boutique-search aria-label="Rechercher dans la boutique" style="width:100%">
+        </div>
+      </div>
+      <button class="btn btn-contour-vert" id="reset-filters" style="width:100%;justify-content:center">Réinitialiser</button>
+    </aside>
+
+    <!-- ======== Catalogue ======== -->
+    <section>
+      <div class="boutique-toolbar">
+        <span class="results-count" id="results-count"></span>
+        <select data-sort aria-label="Trier les produits">
+          <option value="populaire">Tri : Popularité</option>
+          <option value="prix-asc">Prix croissant</option>
+          <option value="prix-desc">Prix décroissant</option>
+          <option value="note">Meilleures notes</option>
+          <option value="nom">Nom (A → Z)</option>
+        </select>
+      </div>
+      <div class="products-grid" id="boutique-grid"><!-- rendu JS --></div>
+      <div class="pagination-row"><button class="btn btn-vert" id="load-more">Afficher plus de produits</button></div>
+    </section>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <div>
+      <a href="index.html" class="brand" style="margin-bottom:14px">
+        <img src="assets/logos/logo-embleme-or.png" alt="Logo AfroBeautyTwin-AI">
+        <div><div class="brand-name">AfroBeautyTwin-AI</div><div class="brand-tagline">La beauté africaine, autrement.</div></div>
+      </a>
+      <p style="font-size:13.5px;max-width:260px">La plateforme aide à choisir des produits cosmétiques. Elle ne pose aucun diagnostic médical et ne propose aucun traitement.</p>
+    </div>
+    <div>
+      <h4>Liens utiles</h4>
+      <div class="footer-links">
+        <a href="index.html">Accueil</a><a href="boutique.html">Boutique</a><a href="profil.html">Mon Profil</a>
+        <a href="recommandations.html">Recommandations</a><a href="a-propos.html">À propos</a><a href="contact.html">Contact</a>
+      </div>
+    </div>
+    <div>
+      <h4>Suivez-nous</h4>
+      <div class="social-row">
+        <a href="#" aria-label="Facebook"><i data-lucide="facebook" width="18"></i></a>
+        <a href="#" aria-label="Instagram"><i data-lucide="instagram" width="18"></i></a>
+        <a href="#" aria-label="YouTube"><i data-lucide="youtube" width="18"></i></a>
+        <a href="#" aria-label="TikTok"><i data-lucide="music-2" width="18"></i></a>
+      </div>
+    </div>
+    <div>
+      <h4>Newsletter</h4>
+      <form class="newsletter-form"><input type="email" placeholder="Votre email" aria-label="Votre email"><button type="submit" aria-label="S'inscrire"><i data-lucide="send" width="17"></i></button></form>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 AfroBeautyTwin-AI. Tous droits réservés.</span>
+    <span><a href="#">Conditions d'utilisation</a> &nbsp;|&nbsp; <a href="#">Politique de confidentialité</a> &nbsp;|&nbsp; <a href="#">FAQ</a></span>
+  </div>
+</footer>
+
+<script src="https://unpkg.com/lucide@latest"></script>
+<script src="js/data.js"></script>
+<script src="js/main.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/cart.js"></script>
+<script src="js/products.js"></script>
+<script>
+  ProductsUI.bindFilters(() => ProductsUI.renderGrid(document.getElementById('boutique-grid'), { countSelector: '#results-count', moreSelector: '#load-more' }));
+  ProductsUI.renderGrid(document.getElementById('boutique-grid'), { countSelector: '#results-count', moreSelector: '#load-more' });
+
+  // Filtre par catégorie depuis l'accueil (?cat=…)
+  const urlCat = new URLSearchParams(location.search).get('cat');
+  if (urlCat) {
+    const cb = document.querySelector(`[data-filter-cat][value="${urlCat}"]`);
+    if (cb) { cb.checked = true; cb.dispatchEvent(new Event('change')); }
+  }
+  document.getElementById('reset-filters').addEventListener('click', () => {
+    ProductsUI.resetFilters();
+    ProductsUI.renderGrid(document.getElementById('boutique-grid'), { countSelector: '#results-count', moreSelector: '#load-more' });
+  });
+</script>
+</body>
+</html>
