@@ -83,6 +83,23 @@ const ProductsUI = (() => {
       bindCards(container);
       if (window.lucide) lucide.createIcons();
 
+      const chips = document.querySelector(opts.chipsSelector);
+      if (chips) {
+        const items = [];
+        if (state.q) items.push({ k: 'q', label: `« ${state.q} »` });
+        state.cats.forEach(c => items.push({ k: 'cat', label: (DATA.categories.find(x => x.id === c) || {}).nom || c, val: c }));
+        if (state.prixMin !== null) items.push({ k: 'pmin', label: `Prix ≥ ${state.prixMin} €` });
+        if (state.prixMax !== null) items.push({ k: 'pmax', label: `Prix ≤ ${state.prixMax} €` });
+        chips.innerHTML = items.map(it => `<span class="chip">${it.label}<button data-chip="${it.k}" data-val="${it.val || ''}" aria-label="Retirer ce filtre">✕</button></span>`).join('');
+        chips.querySelectorAll('[data-chip]').forEach(b => b.addEventListener('click', () => {
+          if (b.dataset.chip === 'q') { state.q = ''; const si = document.querySelector('[data-boutique-search]'); if (si) si.value = ''; }
+          if (b.dataset.chip === 'cat') { state.cats = state.cats.filter(c => c !== b.dataset.val); const cb = document.querySelector(`[data-filter-cat][value="${b.dataset.val}"]`); if (cb) cb.checked = false; }
+          if (b.dataset.chip === 'pmin') { state.prixMin = null; const el = document.querySelector('[data-filter-pmin]'); if (el) el.value = ''; }
+          if (b.dataset.chip === 'pmax') { state.prixMax = null; const el = document.querySelector('[data-filter-pmax]'); if (el) el.value = ''; }
+          state.visible = 8; this.renderGrid(container, opts);
+        }));
+      }
+
       const more = document.querySelector(opts.moreSelector);
       if (more) {
         more.style.display = (!opts.noPagination && liste.length > state.visible) ? 'inline-flex' : 'none';
@@ -111,9 +128,20 @@ const ProductsUI = (() => {
         if (urlQ) searchInput.value = urlQ;
         searchInput.addEventListener('input', () => { state.q = searchInput.value.toLowerCase(); state.visible = 8; onChange(); });
       }
+      // Bouton d'effacement de la recherche
+      const clearBtn = document.querySelector('[data-search-clear]');
+      if (clearBtn && searchInput) {
+        const sync = () => clearBtn.classList.toggle('visible', !!searchInput.value);
+        searchInput.addEventListener('input', sync); sync();
+        clearBtn.addEventListener('click', () => {
+          searchInput.value = ''; state.q = ''; state.visible = 8; sync(); onChange(); searchInput.focus();
+        });
+      }
     },
     resetFilters() {
-      state = { ...state, q: '', cats: [], prixMin: null, prixMax: null, visible: 8 };
+      state = { ...state, q: '', cats: [], prixMin: null, prixMax: null, visible: 8, tri: 'populaire' };
+      const sel = document.querySelector('[data-sort]');
+      if (sel) sel.value = 'populaire';
       document.querySelectorAll('[data-filter-cat]').forEach(cb => cb.checked = false);
       const pmin = document.querySelector('[data-filter-pmin]'), pmax = document.querySelector('[data-filter-pmax]');
       if (pmin) pmin.value = ''; if (pmax) pmax.value = '';

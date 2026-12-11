@@ -6,6 +6,9 @@ const Admin = (() => {
   // État modifiable en session (démonstration) ; persistance locale
   let etat = Store.get('admin_etat') || JSON.parse(JSON.stringify(DATA.products.map(p => ({ id: p.id, nom: p.nom, cat: p.categorie, prix: p.prix, stock: p.stock, stockMin: p.stockMin, image: p.image }))));
   function persist() { Store.set('admin_etat', etat); }
+  // Les pages admin vivent dans /admin/ : toutes les ressources du projet sont un niveau au-dessus
+  const ROOT = '..';
+  const asset = chemin => ROOT + '/' + String(chemin).replace(/^\.\//, '');
 
   const statutClasse = { 'Livrée': 'status-ok', 'En cours': 'status-info', 'Expédiée': 'status-warn', 'Annulée': 'status-danger', 'Actif': 'status-ok', 'En pause': 'status-warn' };
   const catNom = id => (DATA.categories.find(c => c.id === id) || {}).nom || id;
@@ -51,7 +54,7 @@ const Admin = (() => {
       const tbody = document.getElementById('admin-produits');
       tbody.innerHTML = etat.map(p => `
         <tr>
-          <td><div class="product-cell"><img src="${p.image}" alt=""><div><strong>${p.nom}</strong><br><small style="color:var(--gris-texte)">${catNom(p.cat)}</small></div></div></td>
+          <td><div class="product-cell"><img src="${asset(p.image)}" alt="" onerror="this.style.visibility='hidden'"><div><strong>${p.nom}</strong><br><small style="color:var(--gris-texte)">${catNom(p.cat)}</small></div></div></td>
           <td><input type="number" step="0.1" value="${p.prix}" data-prix="${p.id}" style="width:90px;padding:8px;border:1px solid var(--sable);border-radius:8px"></td>
           <td><input type="number" value="${p.stock}" data-stock="${p.id}" style="width:80px;padding:8px;border:1px solid var(--sable);border-radius:8px"></td>
           <td>${p.stock <= 0 ? '<span class="status-pill status-danger">Rupture</span>' : p.stock <= p.stockMin ? '<span class="status-pill status-warn">Faible</span>' : '<span class="status-pill status-ok">OK</span>'}</td>
@@ -97,6 +100,9 @@ const Admin = (() => {
         form.reset(); this.renderProduits();
       };
     },
+
+    /* Racine des ressources, réutilisable par d'autres vues admin */
+    asset,
 
     /* ---- Stocks ---- */
     renderStocks() {

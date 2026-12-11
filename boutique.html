@@ -62,8 +62,9 @@
       </div>
       <div class="filters-block">
         <h4>Recherche</h4>
-        <div class="price-inputs">
-          <input type="search" placeholder="Nom, ingrédient…" data-boutique-search aria-label="Rechercher dans la boutique" style="width:100%">
+        <div class="search-clear-wrap">
+          <input type="search" placeholder="Nom, ingrédient…" data-boutique-search aria-label="Rechercher dans la boutique">
+          <button type="button" class="search-clear" data-search-clear aria-label="Effacer la recherche"><i data-lucide="x" width="15"></i></button>
         </div>
       </div>
       <button class="btn btn-contour-vert" id="reset-filters" style="width:100%;justify-content:center">Réinitialiser</button>
@@ -72,7 +73,10 @@
     <!-- ======== Catalogue ======== -->
     <section>
       <div class="boutique-toolbar">
-        <span class="results-count" id="results-count"></span>
+        <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+          <button class="btn btn-contour-vert filters-toggle" id="filters-toggle" aria-label="Afficher les filtres"><i data-lucide="sliders-horizontal" width="16"></i> Filtres</button>
+          <span class="results-count" id="results-count"></span>
+        </div>
         <select data-sort aria-label="Trier les produits">
           <option value="populaire">Tri : Popularité</option>
           <option value="prix-asc">Prix croissant</option>
@@ -81,11 +85,14 @@
           <option value="nom">Nom (A → Z)</option>
         </select>
       </div>
+      <div class="active-chips" id="active-chips"></div>
       <div class="products-grid" id="boutique-grid"><!-- rendu JS --></div>
       <div class="pagination-row"><button class="btn btn-vert" id="load-more">Afficher plus de produits</button></div>
     </section>
   </div>
 </main>
+
+<div class="filters-backdrop" id="filters-backdrop"></div>
 
 <footer class="site-footer">
   <div class="container footer-inner">
@@ -130,8 +137,8 @@
 <script src="js/cart.js"></script>
 <script src="js/products.js"></script>
 <script>
-  ProductsUI.bindFilters(() => ProductsUI.renderGrid(document.getElementById('boutique-grid'), { countSelector: '#results-count', moreSelector: '#load-more' }));
-  ProductsUI.renderGrid(document.getElementById('boutique-grid'), { countSelector: '#results-count', moreSelector: '#load-more' });
+  ProductsUI.bindFilters(() => ProductsUI.renderGrid(document.getElementById('boutique-grid'), { countSelector: '#results-count', moreSelector: '#load-more', chipsSelector: '#active-chips' }));
+  ProductsUI.renderGrid(document.getElementById('boutique-grid'), { countSelector: '#results-count', moreSelector: '#load-more', chipsSelector: '#active-chips' });
 
   // Filtre par catégorie depuis l'accueil (?cat=…)
   const urlCat = new URLSearchParams(location.search).get('cat');
@@ -141,8 +148,16 @@
   }
   document.getElementById('reset-filters').addEventListener('click', () => {
     ProductsUI.resetFilters();
-    ProductsUI.renderGrid(document.getElementById('boutique-grid'), { countSelector: '#results-count', moreSelector: '#load-more' });
+    ProductsUI.renderGrid(document.getElementById('boutique-grid'), { countSelector: '#results-count', moreSelector: '#load-more', chipsSelector: '#active-chips' });
   });
+
+  // Tiroir de filtres mobile
+  const ft = document.getElementById('filters-toggle'), fp = document.querySelector('.filters-panel'), fb = document.getElementById('filters-backdrop');
+  if (ft && fp && fb) {
+    const closeF = () => { fp.classList.remove('open'); fb.classList.remove('show'); };
+    ft.addEventListener('click', () => { fp.classList.add('open'); fb.classList.add('show'); });
+    fb.addEventListener('click', closeF);
+  }
 </script>
 </body>
 </html>

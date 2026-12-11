@@ -54,7 +54,9 @@ const Reco = (() => {
     if (M === -1) return null; // non éligible
     const E = (p.preuves?.score || 40) / 100;
     const U = adequation(profil, p);
-    return { R: poids.M * M + poids.E * E + poids.U * U, M, E, U };
+    // Normalisation : le score reste un pourcentage même si la somme des poids dépasse 100 %
+    const W = (poids.M + poids.E + poids.U) || 1;
+    return { R: (poids.M * M + poids.E * E + poids.U * U) / W, M, E, U };
   }
 
   function raisons(profil, p) {
@@ -76,7 +78,7 @@ const Reco = (() => {
     calculer(profil) {
       return DATA.products
         .map(p => ({ produit: p, s: score(profil, p) }))
-        .filter(x => x.s !== null)
+        .filter(x => x.s !== null && x.produit.stock > 0)
         .map(x => ({
           produit: x.produit,
           score: x.s.R,
@@ -111,6 +113,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   document.getElementById('reco-profil-recap').textContent =
     `Cheveux ${profil.typeCheveux.toLowerCase()} · Peau ${profil.typePeau.toLowerCase()} · Objectif : ${profil.objectifs}`;
 
+  function afficher(resultats) {
   cont.innerHTML = resultats.slice(0, 6).map((r, i) => `
     <article class="reco-card ${i === 0 ? 'top' : ''}">
       ${i === 0 ? '<span class="reco-flag"><i data-lucide="sparkles" width="14"></i> Meilleure compatibilité</span>' : ''}
@@ -149,22 +152,18 @@ document.addEventListener('DOMContentLoaded', async () => {
     Cart.add(b.dataset.id, 1);
     toast('Produit recommandé ajouté au panier.', 'success');
   }));
+  if (window.lucide) lucide.createIcons();
+  }
+  afficher(resultats);
 
-  // Curseurs de poids (transparence de l'algorithme)
+  // Curseurs de poids (transparence de l'algorithme) — re-classement complet à chaque changement
   ['M', 'E', 'U'].forEach(k => {
     const input = document.getElementById(`poids-${k}`);
     const label = document.getElementById(`poids-${k}-val`);
     input.addEventListener('input', () => {
       Reco.poids[k] = +input.value / 100;
       label.textContent = input.value + ' %';
-      const nouveau = Reco.calculer(profil);
-      // re-trie simple : recharge les 3 premières cartes
-      const cartes = cont.querySelectorAll('.reco-card');
-      nouveau.slice(0, cartes.length).forEach((r, i) => {
-        if (!cartes[i]) return;
-        cartes[i].querySelector('.compat-badge').textContent = Math.round(r.score * 100) + ' % de compatibilité';
-        cartes[i].querySelector('.compat-meter span').style.width = (r.score * 100) + '%';
-      });
+      afficher(Reco.calculer(profil));
     });
   });
 

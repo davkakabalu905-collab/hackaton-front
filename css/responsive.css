@@ -3,7 +3,8 @@
    ============================================================ */
 
 @media (max-width: 1100px) {
-  .categories-grid { grid-template-columns: repeat(3, 1fr); }
+  .categories-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .experience-grid { grid-template-columns: 1fr 1fr; }
   .ai-card { grid-column: span 2; }
   .footer-inner { grid-template-columns: 1fr 1fr; }
@@ -11,11 +12,13 @@
 
 @media (max-width: 900px) {
   .main-nav {
-    position: fixed; top: 0; right: -300px; height: 100vh; width: 290px;
+    position: fixed; top: 0; right: 0; height: 100dvh; width: min(290px, 82vw);
     background: var(--vert-noir); flex-direction: column; padding: 80px 28px 28px; gap: 8px;
-    transition: right .35s ease; z-index: 1200; box-shadow: -8px 0 30px rgba(0,0,0,.3);
+    transform: translateX(105%); visibility: hidden;
+    transition: transform .35s ease, visibility .35s; z-index: 1200;
+    box-shadow: -8px 0 30px rgba(0,0,0,.3);
   }
-  .main-nav.open { right: 0; }
+  .main-nav.open { transform: translateX(0); visibility: visible; }
   .main-nav a { padding: 12px 6px; font-size: 16px; border-bottom: 1px solid rgba(255,255,255,.08); }
   .nav-toggle { display: inline-flex; z-index: 1300; }
   .nav-overlay { position: fixed; inset: 0; background: rgba(0,0,0,.45); z-index: 1100; opacity: 0; pointer-events: none; transition: opacity .3s; }
@@ -26,7 +29,7 @@
   .hero-social { justify-content: center; }
   .hero-visual img { height: 380px; }
   .boutique-layout { grid-template-columns: 1fr; }
-  .filters-panel { position: static; }
+  .contact-grid { grid-template-columns: 1fr; }
   .produit-layout { grid-template-columns: 1fr; gap: 26px; }
   .auth-card { grid-template-columns: 1fr; }
   .auth-visual { min-height: 220px; }
@@ -36,15 +39,18 @@
 }
 
 @media (max-width: 640px) {
-  .categories-grid { grid-template-columns: repeat(2, 1fr); }
+  .categories-grid, .trio { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .experience-grid { grid-template-columns: 1fr; }
   .ai-card { grid-column: auto; }
-  .products-grid { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
   .card-body h3 { font-size: 13.5px; }
   .trust-band-inner { flex-direction: column; align-items: flex-start; }
   .footer-inner { grid-template-columns: 1fr; gap: 26px; }
   .footer-bottom { flex-direction: column; align-items: flex-start; }
   .brand-tagline { display: none; }
+  .stat-cards { grid-template-columns: 1fr; }
+  .admin-main { padding: 16px 12px; }
+  .admin-topbar h1 { font-size: 21px; }
   .section { padding: 50px 0; }
   .category-card { height: 160px; }
   .category-card .cat-label { font-size: 11.5px; padding: 5px 12px; }

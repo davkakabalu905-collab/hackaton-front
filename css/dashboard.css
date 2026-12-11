@@ -104,7 +104,8 @@
 @media (max-width: 860px) {
   .admin-body { flex-direction: column; }
   .admin-sidebar { width: 100%; height: auto; position: static; flex-direction: row; align-items: center; overflow-x: auto; }
-  .admin-nav { flex-direction: row; padding: 8px; }
+  .admin-nav { flex-direction: row; padding: 8px; min-width: 0; overflow-x: auto; flex: 1; }
+  .admin-sidebar .side-brand { flex-shrink: 0; }
   .admin-nav .side-sep, .admin-sidebar .side-brand span { display: none; }
   .admin-main { padding: 20px 16px; }
   .stat-cards { grid-template-columns: 1fr 1fr; }
