@@ -1,5 +1,5 @@
 import { describe, expect, it, beforeEach } from 'vitest';
-import { render, screen, act } from '@testing-library/react';
+import { render, screen, act, waitFor } from '@testing-library/react';
 import { CartProvider, useCart } from './CartContext';
 import type { Product } from '../../types/api';
 
@@ -42,7 +42,7 @@ const renderProbe = () =>
   );
 
 describe('panier', () => {
-  beforeEach(() => window.sessionStorage.clear());
+  beforeEach(() => window.localStorage.clear());
 
   it('ajoute une ligne et cumule les quantités', () => {
     renderProbe();
@@ -56,7 +56,8 @@ describe('panier', () => {
   it('vide le panier', () => {
     renderProbe();
     act(() => screen.getByText('add').click());
+    expect(screen.getByTestId('count').textContent).toBe('2');
     act(() => screen.getByText('clear').click());
-    expect(screen.getByTestId('lines').textContent).toBe('0');
+    return waitFor(() => expect(screen.getByTestId('lines').textContent).toBe('0'));
   });
 });

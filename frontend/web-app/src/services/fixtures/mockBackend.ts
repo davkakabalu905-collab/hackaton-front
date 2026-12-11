@@ -415,7 +415,12 @@ export const mockBackend = {
           message: `Stock insuffisant pour ${product.name}.`,
         });
       }
-      if (inv) inv.quantity = available - item.quantity;
+      if (inv) {
+        inv.quantity = available - item.quantity;
+        product.availability = { in_stock: inv.quantity > 0, quantity: inv.quantity };
+        const invRow = state.inventory.find((i) => i.product_id === item.product_id);
+        if (invRow) invRow.updated_at = new Date().toISOString();
+      }
       const amount = Number(product.price.amount);
       total += amount * item.quantity;
       return {
@@ -465,7 +470,12 @@ export const mockBackend = {
     order.status = 'CANCELLED';
     order.items.forEach((line) => {
       const inv = state.inventory.find((i) => i.product_id === line.product_id);
-      if (inv) inv.quantity += line.quantity;
+      if (inv) {
+        inv.quantity += line.quantity;
+        inv.updated_at = new Date().toISOString();
+        const product = state.products.find((p) => p.id === line.product_id);
+        if (product) product.availability = { in_stock: inv.quantity > 0, quantity: inv.quantity };
+      }
     });
     return order;
   },

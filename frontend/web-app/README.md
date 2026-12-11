@@ -88,8 +88,10 @@ Aucune route hors contrat n'est inventée.
 
 ## Tests
 
-6 fichiers, 15 tests Vitest : filtres/tri boutique, panier, garde d'accès, validation de
-connexion, faux backend (auth, recommandations, stock, annulation).
+5 fichiers, 18 tests Vitest (tous verts) : filtres/tri boutique (6), panier (2), garde
+d'accès par rôle (3), validation de connexion (2), faux backend de démonstration (5 :
+authentification, recommandations, refus de stock insuffisant, annulation + restauration
+du stock).
 
 ## Limites connues
 

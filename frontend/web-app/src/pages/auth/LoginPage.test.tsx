@@ -44,6 +44,6 @@ describe('LoginPage', () => {
     await user.type(screen.getByLabelText(/Adresse e-mail/i), 'client@demo.test');
     await user.type(screen.getByLabelText(/Mot de passe/i), 'Demo1234!');
     await user.click(screen.getByRole('button', { name: /Se connecter/i }));
-    expect(login).toHaveBeenCalledWith({ email: 'client@demo.test', password: 'Demo1234!' });
+    expect(login).toHaveBeenCalledWith('client@demo.test', 'Demo1234!');
   });
 });

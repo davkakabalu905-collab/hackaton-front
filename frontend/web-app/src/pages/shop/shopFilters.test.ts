@@ -44,7 +44,8 @@ describe('applyShopFilters', () => {
   });
 
   it('filtre par prix minimum et maximum', () => {
-    expect(applyShopFilters(CATALOG, { ...base, minPrice: '12', maxPrice: '20' }).map((p) => p.id)).toEqual(['4']);
+    expect(applyShopFilters(CATALOG, { ...base, minPrice: '12', maxPrice: '20' }).map((p) => p.id)).toEqual(['3', '4']);
+    expect(applyShopFilters(CATALOG, { ...base, maxPrice: '12' }).map((p) => p.id)).toEqual(['2']);
   });
 
   it('filtre les produits indisponibles', () => {
