@@ -1,0 +1,25 @@
+# Dépendances frontend
+node_modules/
+frontend/web-app/node_modules/
+
+# Builds
+dist/
+frontend/web-app/dist/
+build/
+*.tsbuildinfo
+
+# Environnement (ne jamais committer de secret)
+.env
+.env.*
+!.env.example
+
+# Tests / cache
+coverage/
+.vitest/
+
+# OS / éditeurs
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+*.log
